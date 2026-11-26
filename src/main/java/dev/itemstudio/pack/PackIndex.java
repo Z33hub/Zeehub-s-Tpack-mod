@@ -292,7 +292,9 @@ public final class PackIndex {
 		return sameAsVanillaCache.computeIfAbsent(info.id, k -> {
 			List<String> files = new ArrayList<>();
 			files.add(Refs.itemDefFile(info.id));
-			for (String model : info.models) files.add(Refs.modelFile(model));
+			// the whole model chain: packs often change a shared parent (item/handheld makes every sword and
+			// tool smaller or lower) and not the item's own model
+			for (String model : info.chainModels) files.add(Refs.modelFile(model));
 			files.addAll(info.textures);
 			for (String file : files) {
 				if (!java.util.Arrays.equals(Resources.readBelow(file), Resources.readVanilla(file))) return false;

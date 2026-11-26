@@ -1974,7 +1974,9 @@ public final class StudioScreen extends Screen {
 			cards.add(new Card(null, List.of(), "Default", sound ? "What the game plays now" : "What the game shows now",
 				"Don't change this" + (likeDefault.isEmpty() ? "" : ". " + same + " as: " + names(likeDefault)),
 				sound ? () -> firstSound(null, t.part) : () -> basePreview(t, false), "below|" + t.key));
-			if (!belowIsVanilla(t) || VanillaSource.ID.equals(current)) {
+			// With packs of their own turned on, Vanilla is always offered: a pack can change a look in ways the
+			// comparison doesn't catch, and "make it normal again" should always be one click away.
+			if (VanillaSource.ID.equals(current) || PackWriter.otherPacksOn() || !belowIsVanilla(t)) {
 				cards.add(new Card(VanillaSource.ID, List.of(VanillaSource.ID), "Vanilla",
 					sound ? "Normal Minecraft sound" : "Normal Minecraft look",
 					sound ? "The normal Minecraft sound, even if another pack changes it"

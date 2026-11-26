@@ -56,6 +56,14 @@ public final class PackWriter {
 		return copy;
 	}
 
+	/** True when the player has resource packs of their own turned on, besides Item Studio's. */
+	public static boolean otherPacksOn() {
+		for (String id : MinecraftClient.getInstance().options.resourcePacks) {
+			if (id.startsWith("file/") && !id.equals(Resources.GENERATED_PACK_ID)) return true;
+		}
+		return false;
+	}
+
 	/** True when the last Apply only reloaded what changed (sounds, single textures). */
 	public static boolean lastReloadQuick() {
 		return lastReloadQuick;
